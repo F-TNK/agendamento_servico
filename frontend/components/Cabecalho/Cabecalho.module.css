@@ -1,5 +1,5 @@
 .cabecalho {
-  background: var(--cor-texto);
+  background: linear-gradient(var(--cor-principal-escura), var(--cor-fundo));
   color: var(--cor-superficie);
   padding: var(--espaco);
   text-align: center;

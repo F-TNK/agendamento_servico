@@ -8,6 +8,8 @@ export default function Cabecalho({ titulo, subtitulo }) {
       <nav className={styles.nav}>
         <a href="/">Serviços</a>
         <a href="/categorias">Categorias</a>
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Criar conta</a>
       </nav>
     </header>
   );

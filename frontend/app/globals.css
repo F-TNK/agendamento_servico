@@ -1,16 +1,16 @@
 /* Aula 24: o globals.css fica só com a BASE do site.
    O visual de cada componente mora no .module.css da pasta dele. */
 :root {
-  --cor-fundo: #f4f5ef;
-  --cor-superficie: #ffffff;
-  --cor-texto: #13202d;
-  --cor-texto-suave: #5b6670;
-  --cor-principal: #e07a2e;
-  --cor-principal-escura: #b85f1e;
-  --cor-perigo: #c62828;
-  --cor-ok: #2e7d32;
-  --cor-info: #1565c0;
-  --cor-borda: #d9dcd3;
+  --cor-fundo: #0f111a;
+  --cor-superficie: #f1f3f9;
+  --cor-texto: #e6e9f4;
+  --cor-texto-suave: #9aa3bd;
+  --cor-principal: #2b0fa7;
+  --cor-principal-escura: #1f0770;
+  --cor-perigo: #c94068;
+  --cor-ok: #2f9e7e;
+  --cor-info: #3263c7;
+  --cor-borda: #2a2f45;
   --raio: 8px;
   --espaco: 1rem;
 }
@@ -23,6 +23,10 @@ body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   background: var(--cor-fundo);
+  /* background: radial-gradient(
+    var(--cor-principal-escura) 5%,
+    var(--cor-fundo) 90%
+  ); */
   color: var(--cor-texto);
   line-height: 1.5;
 }
@@ -36,6 +40,11 @@ button,
 input,
 select {
   font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 button {

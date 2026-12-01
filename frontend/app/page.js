@@ -32,7 +32,9 @@ export default function Home() {
         </div>
         <div>
           <Botao>
-            <a href="/servicos/novo">Novo Serviço</a>
+            <a className={styles.Botao} href="/servicos/novo">
+              Novo Serviço
+            </a>
           </Botao>
         </div>
       </main>
