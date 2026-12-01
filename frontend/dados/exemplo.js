@@ -18,7 +18,7 @@ export const SERVICOS = [
   {
     id: 1,
     nome: "Corte Masculino",
-    duracaoMin: 30,
+    duracaoMin: 45,
     preco: 45.0,
     status: "ativo",
     categoriaId: 1,
@@ -27,7 +27,7 @@ export const SERVICOS = [
   {
     id: 2,
     nome: "Barba",
-    duracaoMin: 45,
+    duracaoMin: 30,
     preco: 35.5,
     status: "ativo",
     categoriaId: 1,
@@ -45,7 +45,7 @@ export const SERVICOS = [
   {
     id: 4,
     nome: "Pé e Mão",
-    duracaoMin: 50,
+    duracaoMin: 60,
     preco: 60.0,
     status: "ativo",
     categoriaId: 2,

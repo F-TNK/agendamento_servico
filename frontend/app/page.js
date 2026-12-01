@@ -8,6 +8,7 @@ import Cabecalho from "@/components/Cabecalho/Cabecalho";
 import ListaServicos from "@/components/ListaServicos/ListaServicos";
 import Filtro from "@/components/Filtro/Filtro";
 import { CATEGORIAS, SERVICOS } from "@/dados/exemplo";
+import Botao from "@/components/Botao/Botao";
 
 export default function Home() {
   const [categoriaId, setCategoriaId] = useState("");
@@ -28,6 +29,11 @@ export default function Home() {
 
         <div>
           <ListaServicos servicos={filtrados} categorias={CATEGORIAS} />
+        </div>
+        <div>
+          <Botao>
+            <a href="/servicos/novo">Novo Serviço</a>
+          </Botao>
         </div>
       </main>
     </>
