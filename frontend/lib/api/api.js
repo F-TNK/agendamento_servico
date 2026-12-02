@@ -1,4 +1,4 @@
-import { obterToken } from "@/lib/sessao";
+import { pegarToken } from "@/lib/sessao";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -11,7 +11,7 @@ export async function requisicao(caminho, opcoes = {}) {
   };
 
   if (autenticado) {
-    const token = obterToken();
+    const token = pegarToken();
     if (!token) {
       throw new Error("Você precisa estar logado para realizar esta ação.");
     }
