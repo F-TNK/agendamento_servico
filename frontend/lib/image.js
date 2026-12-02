@@ -1,0 +1,7 @@
+export const IMAGENS_SERVICO = {
+  "Corte Masculino": "/image/corte_masc.jpg",
+  Barba: "/image/barba.jpg",
+  "Limpeza de Pele": "/image/limpeza_de_pele.jpg",
+  "Pé e Mão": "/image/pes_maos.jpg",
+  "Massagem Relaxante": "/image/massage.jpg",
+};
