@@ -1,0 +1,41 @@
+.filtro {
+  width: 100%;
+  max-width: 960px;
+  margin: 1.5rem auto 1rem;
+  display: flex;
+  justify-content: flex-begin;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.label {
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.categorias {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-fundo);
+  border-radius: var(--raio);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.categorias:hover,
+.categorias:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--cor-principal) 25%, transparent);
+}
+
+.categorias option {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}

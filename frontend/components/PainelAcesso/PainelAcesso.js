@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { entrar } from "@/lib/sessao";
+import { USUARIOS } from "@/dados/exemplo";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./PainelAcesso.module.css";
 
@@ -38,7 +39,18 @@ export default function PainelAcesso({ cadastroInicial = false }) {
       return;
     }
 
-    entrar("token-de-teste", email.split("@")[0]);
+    const usuarioEncontrado = USUARIOS.find(
+      (u) =>
+        u.email.toLowerCase() === email.toLowerCase() &&
+        u.senhaHash === senhaLogin,
+    );
+
+    if (!usuarioEncontrado) {
+      setErro("E-mail ou senha inválidos.");
+      return;
+    }
+
+    entrar("token-de-teste", usuarioEncontrado.nome);
     router.replace("/");
   }
 

@@ -68,7 +68,7 @@ export const USUARIOS = [
     id: 1,
     nome: "Ana Silva",
     email: "ana.silva@email.com",
-    senhaHash: "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGg8623i",
+    senhaHash: "senha",
     criadoEm: "2026-11-09T10:30:00Z",
   },
   {
