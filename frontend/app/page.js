@@ -8,54 +8,78 @@ import ListaServicos from "@/components/ListaServicos/ListaServicos";
 import Filtro from "@/components/Filtro/Filtro";
 import { getServicos } from "@/lib/api/servicos";
 import { getCategorias } from "@/lib/api/categorias";
-import { CATEGORIAS, SERVICOS } from "@/dados/exemplo";
+// import { CATEGORIAS, SERVICOS } from "@/dados/exemplo";
 import Botao from "@/components/Botao/Botao";
+import Mensagem from "@/components/Mensagem/Mensagem";
+import Carregando from "@/components/Carregando/Carregando";
 
 export default function Home() {
-  const [servicos, setServicos] = useState([])
-  const [categorias, setCategoria] = useState([])
+  const [servicos, setServicos] = useState([]);
+  const [categorias, setCategorias] = useState([]);
   const [categoriaId, setCategoriaId] = useState("");
   const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState("")
+  const [erro, setErro] = useState("");
 
   useEffect(() => {
     async function dados() {
       try {
-        setCarregando(true)
-        setErro("")
+        setCarregando(true);
+        setErro("");
 
-        const [servicos, categorias] = await Promise.all([getServicos(), getCategorias(),])
+        const [listaservicos, listacategorias] = await Promise.all([
+          getServicos(),
+          getCategorias(),
+        ]);
+
+        setServicos(listaservicos);
+        setCategorias(listacategorias);
       } catch (e) {
-        setErro(e.message || "Não foi possivel carregar os dados")
+        setErro(e.message || "Não foi possivel carregar os dados");
+      } finally {
+        setCarregando(false);
       }
-      setCarregando(false)
     }
-    dados()
-  })
+    dados();
+  }, []);
+
+  // captura de categoriaId da categoria clicada
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const categoriaUrl = params.get("categoria");
+    if (categoriaUrl) {
+      setCategoriaId(categoriaUrl);
+    }
+  }, []);
 
   const filtrados = categoriaId
-    ? SERVICOS.filter((s) => String(s.categoriaId) === String(categoriaId))
-    : SERVICOS;
+    ? servicos.filter(
+        (s) => String(s.categoriaId ?? s.categoria_id) === String(categoriaId),
+      )
+    : servicos;
+
+  if (carregando) return <Carregando />;
 
   return (
     <>
       <Cabecalho titulo="Serviços" subtitulo="" />
       <main>
-        <Filtro
-          categorias={CATEGORIAS}
-          selecionada={categoriaId}
-          selecionar={setCategoriaId}
-        />
-
-        <div>
-          <ListaServicos servicos={filtrados} categorias={CATEGORIAS} />
-        </div>
-        <div>
-          <Botao>
+        <div className={styles.top}>
+          <Filtro
+            categorias={categorias}
+            selecionada={categoriaId}
+            selecionar={setCategoriaId}
+          />
+          <Botao className={styles.secundario}>
             <a className={styles.Botao} href="/servicos/novo">
               Novo Serviço
             </a>
           </Botao>
+        </div>
+
+        {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
+
+        <div>
+          <ListaServicos servicos={filtrados} categorias={categorias} />
         </div>
       </main>
     </>

@@ -1,16 +1,34 @@
 // lista e cadastro de categorias
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Cabecalho from "@/components/Cabecalho/Cabecalho";
 import ListaCategorias from "@/components/ListaCategorias/ListaCategorias";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { CATEGORIAS } from "@/dados/exemplo";
+import Carregando from "@/components/Carregando/Carregando";
+import FormCategoria from "@/components/FormCategoria/FormCategoria";
+import Botao from "@/components/Botao/Botao";
+import { getCategorias, updateCategorias } from "@/lib/api/categorias";
 
 export default function Categorias() {
-  const [categorias, setCategorias] = useState(CATEGORIAS);
+  const [categorias, setCategorias] = useState([]);
+  const [carregando, setCarregando] = useState(true);
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    async function carregar() {
+      try {
+        const listaCategorias = await getCategorias();
+        setCategorias(listaCategorias);
+      } catch (e) {
+        setErro(e.message);
+      } finally {
+        setCarregando(false);
+      }
+    }
+    carregar();
+  }, []);
 
   const addCategoria = (event) => {
     event.preventDefault();
@@ -22,7 +40,7 @@ export default function Categorias() {
     }
 
     const jaExiste = categorias.find(
-      (c) => c.nome.toLowerCase() === limpo.toLowerCase(),
+      (c) => c.nome.toLowerCase() === limpo.toLowerCase()
     );
     if (jaExiste) {
       setErro("Essa categoria já existe.");
@@ -30,7 +48,6 @@ export default function Categorias() {
     }
 
     const nova = {
-      id: categorias.length + 1,
       nome: limpo,
     };
 
@@ -39,13 +56,25 @@ export default function Categorias() {
     setErro("");
   };
 
-  const editarCategoria = (id, novoNome) => {
-    setCategorias(
-      categorias.map((categoria) =>
-        categoria.id === id ? { ...categoria, nome: novoNome } : categoria,
-      ),
-    );
+  const editarCategoria = async (id, novoNome) => {
+    try {
+      setErro("");
+      const atualizada = await updateCategorias(id, { nome: novoNome });
+
+      setCategorias((prev) =>
+        prev.map((categoria) =>
+          categoria.id === id
+            ? atualizada ?? { ...categoria, nome: novoNome }
+            : categoria
+        )
+      );
+    } catch (e) {
+      setErro(e.message || "Não foi possível editar a categoria.");
+      throw e;
+    }
   };
+
+  if (carregando) return <Carregando />;
 
   return (
     <>
@@ -53,17 +82,8 @@ export default function Categorias() {
       <main>
         <ListaCategorias categorias={categorias} aoEditar={editarCategoria} />
 
-        <form onSubmit={addCategoria}>
-          <label htmlFor="nomeCategoria">Nova categoria</label>
-          <input
-            id="nomeCategoria"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            placeholder="Ex: Lazer"
-          />
-          <button type="submit">Adicionar</button>
-          <Mensagem tipo="erro">{erro}</Mensagem>
-        </form>
+        <FormCategoria aoSalvar={addCategoria} />
+        {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
       </main>
     </>
   );

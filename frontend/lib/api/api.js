@@ -1,4 +1,4 @@
-import { obterToken } from "@/lib/sessao";
+import { pegarToken } from "@/lib/sessao";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -11,7 +11,7 @@ export async function requisicao(caminho, opcoes = {}) {
   };
 
   if (autenticado) {
-    const token = obterToken();
+    const token = pegarToken();
     if (!token) {
       throw new Error("Você precisa estar logado para realizar esta ação.");
     }
@@ -27,15 +27,14 @@ export async function requisicao(caminho, opcoes = {}) {
   const dados = texto ? JSON.parse(texto) : null;
 
   if (!resposta.ok) {
-    if (resposta.status === 401) {
-      throw new Error("Sessão expirada ou inválida. Faça login novamente.");
-    }
-
     const mensagem =
+      dados?.detalhes?.[0] ||
       dados?.erro ||
       dados?.mensagem ||
       dados?.message ||
-      `Erro na requisição (${resposta.status})`;
+      (resposta.status === 401
+        ? "Sessão expirada ou inválida. Faça login novamente."
+        : `Erro na requisição (${resposta.status})`);
     throw new Error(mensagem);
   }
 

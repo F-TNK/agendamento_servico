@@ -1,17 +1,71 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Cabecalho from "@/components/Cabecalho/Cabecalho";
 import FormServico from "@/components/FormServico/FormServico";
 import Botao from "@/components/Botao/Botao";
-import { CATEGORIAS, SERVICOS } from "@/dados/exemplo";
+import Mensagem from "@/components/Mensagem/Mensagem";
+import Carregando from "@/components/Carregando/Carregando";
+import {
+  getServicosById,
+  updateServicos,
+  deleteServicos,
+} from "@/lib/api/servicos";
+import { getCategorias } from "@/lib/api/categorias";
 
 export default function EditarServico() {
   const { id } = useParams();
   const router = useRouter();
+  const [servico, setServico] = useState(null);
+  const [categorias, setCategorias] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
 
-  const servico = SERVICOS.find((s) => String(s.id) === String(id));
+  useEffect(() => {
+    async function carregar() {
+      try {
+        const [item, listaCategorias] = await Promise.all([
+          getServicosById(id),
+          getCategorias(),
+        ]);
+
+        setServico({
+          ...item,
+          categoriaId: item.categoriaId,
+          duracaoMin: item.duracaoMin,
+        });
+        setCategorias(listaCategorias);
+      } catch (e) {
+        setErro(e.message);
+      }
+      setCarregando(false);
+    }
+    carregar();
+  }, [id]);
+
+  async function edit(dados) {
+    try {
+      await updateServicos(id, dados);
+      router.push("/");
+    } catch (e) {
+      setErro(e.message);
+    }
+  }
+
+  async function del() {
+    if (!confirm("Deseja realmente excluir este serviço?")) return;
+
+    try {
+      await deleteServicos(id);
+      router.push("/");
+    } catch (e) {
+      setErro(e.message);
+    }
+  }
+
+  if (carregando) return <Carregando />;
 
   if (!servico) {
     return (
@@ -24,23 +78,24 @@ export default function EditarServico() {
     );
   }
 
-  const updateServico = (dados) => {
-    console.log("Dados editados:", { id: servico.id, ...dados });
-    router.push("/");
-  };
-
   return (
     <>
       <Cabecalho titulo="Editar Serviço" subtitulo="" />
       <main>
+        {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
+
         <FormServico
           servicoInicial={servico}
-          categorias={CATEGORIAS}
-          aoSalvar={updateServico}
+          categorias={categorias}
+          aoSalvar={edit}
         />
-        <Botao>
-          <Link href={`/servicos/${servico.id}`}>Cancelar</Link>
-        </Botao>
+
+        <div>
+          <Botao onClick={del}>Excluir</Botao>
+          <Botao>
+            <Link href={`/servicos/${id}`}>Cancelar</Link>
+          </Botao>
+        </div>
       </main>
     </>
   );
