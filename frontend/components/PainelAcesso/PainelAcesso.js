@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { entrar } from "@/lib/sessao";
-import { USUARIOS } from "@/dados/exemplo";
+import { loginUsuario, cadastrarUsuario } from "@/lib/api/auth";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./PainelAcesso.module.css";
 
@@ -21,6 +21,7 @@ export default function PainelAcesso({ cadastroInicial = false }) {
 
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
   function trocarPainel(ativo) {
     setPainelAtivo(ativo);
@@ -28,7 +29,7 @@ export default function PainelAcesso({ cadastroInicial = false }) {
     setSucesso("");
   }
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault();
     setErro("");
     setSucesso("");
@@ -39,22 +40,22 @@ export default function PainelAcesso({ cadastroInicial = false }) {
       return;
     }
 
-    const usuarioEncontrado = USUARIOS.find(
-      (u) =>
-        u.email.toLowerCase() === email.toLowerCase() &&
-        u.senhaHash === senhaLogin,
-    );
+    try {
+      setCarregando(true);
+      const resposta = await loginUsuario({
+        email,
+        senha: senhaLogin,
+      });
 
-    if (!usuarioEncontrado) {
-      setErro("E-mail ou senha inválidos.");
-      return;
+      entrar(resposta.token, resposta.usuario.nome);
+      router.replace("/");
+    } catch (e) {
+      setErro(e.message || "E-mail ou senha inválidos.");
     }
-
-    entrar("token-de-teste", usuarioEncontrado.nome);
-    router.replace("/");
+    setCarregando(false);
   }
 
-  function handleCadastro(event) {
+  async function handleCadastro(event) {
     event.preventDefault();
     setErro("");
     setSucesso("");
@@ -67,11 +68,29 @@ export default function PainelAcesso({ cadastroInicial = false }) {
       return;
     }
 
-    setNomeCadastro("");
-    setEmailCadastro("");
-    setSenhaCadastro("");
-    setSucesso("Conta criada! Agora faça seu login.");
-    setPainelAtivo(false);
+    if (senhaCadastro.length < 6) {
+      setErro("A senha precisa ter pelo menos 6 caracteres.");
+      return;
+    }
+
+    try {
+      setCarregando(true);
+      await cadastrarUsuario({
+        nome,
+        email,
+        senha: senhaCadastro,
+      });
+
+      setNomeCadastro("");
+      setEmailCadastro("");
+      setSenhaCadastro("");
+      setSucesso("Conta criada! Agora faça seu login.");
+      setPainelAtivo(false);
+    } catch (e) {
+      setErro(e.message || "Não foi possível criar a conta.");
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -113,8 +132,12 @@ export default function PainelAcesso({ cadastroInicial = false }) {
               value={senhaCadastro}
               onChange={(e) => setSenhaCadastro(e.target.value)}
             />
-            <button type="submit" className={styles.btnPrimary}>
-              Cadastrar
+            <button
+              type="submit"
+              className={styles.btnPrimary}
+              disabled={carregando}
+            >
+              {carregando ? "Aguarde..." : "Cadastrar"}
             </button>
           </form>
         </div>
@@ -145,8 +168,12 @@ export default function PainelAcesso({ cadastroInicial = false }) {
               value={senhaLogin}
               onChange={(e) => setSenhaLogin(e.target.value)}
             />
-            <button type="submit" className={styles.btnPrimary}>
-              Entrar
+            <button
+              type="submit"
+              className={styles.btnPrimary}
+              disabled={carregando}
+            >
+              {carregando ? "Aguarde..." : "Entrar"}
             </button>
           </form>
         </div>

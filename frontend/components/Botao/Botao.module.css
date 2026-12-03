@@ -12,7 +12,7 @@
 
 .secundario {
   background: transparent;
-  color: var(--cor-texto);
+  color: var(--cor-texto-suave);
   border: 1px solid var(--cor-borda);
 }
 
@@ -23,7 +23,9 @@
 }
 
 .secundario:hover {
-  background: var(--cor-borda);
+  background: linear-gradient(135deg, #5672f5, #7e5ee8 55%, #b55cc7);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(111, 78, 224, 0.55);
 }
 
 .perigo:hover {

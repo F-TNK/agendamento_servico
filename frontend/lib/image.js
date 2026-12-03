@@ -4,4 +4,5 @@ export const IMAGENS_SERVICO = {
   "Limpeza de Pele": "/image/limpeza_de_pele.jpg",
   "Pé e Mão": "/image/pes_maos.jpg",
   "Massagem Relaxante": "/image/massage.jpg",
+  "Sombrancelhas": "/image/sobrancelha.jpg",
 };

@@ -27,15 +27,14 @@ export async function requisicao(caminho, opcoes = {}) {
   const dados = texto ? JSON.parse(texto) : null;
 
   if (!resposta.ok) {
-    if (resposta.status === 401) {
-      throw new Error("Sessão expirada ou inválida. Faça login novamente.");
-    }
-
     const mensagem =
+      dados?.detalhes?.[0] ||
       dados?.erro ||
       dados?.mensagem ||
       dados?.message ||
-      `Erro na requisição (${resposta.status})`;
+      (resposta.status === 401
+        ? "Sessão expirada ou inválida. Faça login novamente."
+        : `Erro na requisição (${resposta.status})`);
     throw new Error(mensagem);
   }
 

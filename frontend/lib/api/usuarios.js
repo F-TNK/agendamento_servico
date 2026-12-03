@@ -12,7 +12,6 @@ export function createUsuarios(dados) {
   return requisicao("/api/usuarios", {
     method: "POST",
     body: JSON.stringify(dados),
-    autenticado: true,
   });
 }
 

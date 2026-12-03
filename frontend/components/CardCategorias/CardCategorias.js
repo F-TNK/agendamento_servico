@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import style from "@/components/CardCategorias/CardCategorias.module.css";
+import Link from "next/link";
 import Botao from "../Botao/Botao";
 
 export default function CardCategorias({ categoria, aoEditar }) {
@@ -44,11 +45,15 @@ export default function CardCategorias({ categoria, aoEditar }) {
           aria-label="Editar categoria"
         />
       ) : (
-        <h3 className={style.categoriaName}>{categoria.nome}</h3>
+        <h3 className={style.categoriaName}>
+          <Link href={`/?categoria=${categoria.id}`} className={style.link}>
+            {categoria.nome}
+          </Link>
+        </h3>
       )}
 
       {!editando && (
-        <Botao type="button" onClick={edicao}>
+        <Botao type="button" onClick={edicao} className={style.secundario}>
           Editar
         </Botao>
       )}

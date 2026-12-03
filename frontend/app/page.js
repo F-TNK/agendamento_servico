@@ -42,38 +42,44 @@ export default function Home() {
     dados();
   }, []);
 
+  // captura de categoriaId da categoria clicada
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const categoriaUrl = params.get("categoria");
+    if (categoriaUrl) {
+      setCategoriaId(categoriaUrl);
+    }
+  }, []);
+
   const filtrados = categoriaId
     ? servicos.filter(
-        (s) => String(s.categoriaId ?? s.categoria_id) === String(categoriaId)
+        (s) => String(s.categoriaId ?? s.categoria_id) === String(categoriaId),
       )
     : servicos;
+
+  if (carregando) return <Carregando />;
 
   return (
     <>
       <Cabecalho titulo="Serviços" subtitulo="" />
       <main>
-        <Filtro
-          categorias={categorias}
-          selecionada={categoriaId}
-          selecionar={setCategoriaId}
-        />
-
-        {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
-
-        {carregando ? (
-          <p>Carregando Serviços...</p>
-        ) : (
-          <div>
-            <ListaServicos servicos={filtrados} categorias={categorias} />
-          </div>
-        )}
-
-        <div>
-          <Botao>
+        <div className={styles.top}>
+          <Filtro
+            categorias={categorias}
+            selecionada={categoriaId}
+            selecionar={setCategoriaId}
+          />
+          <Botao className={styles.secundario}>
             <a className={styles.Botao} href="/servicos/novo">
               Novo Serviço
             </a>
           </Botao>
+        </div>
+
+        {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
+
+        <div>
+          <ListaServicos servicos={filtrados} categorias={categorias} />
         </div>
       </main>
     </>
