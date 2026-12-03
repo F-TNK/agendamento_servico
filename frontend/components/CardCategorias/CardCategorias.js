@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getCategorias } from "@/lib/api/categorias";
 import style from "@/components/CardCategorias/CardCategorias.module.css";
 import Link from "next/link";
 import Botao from "../Botao/Botao";

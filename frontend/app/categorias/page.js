@@ -8,7 +8,7 @@ import Mensagem from "@/components/Mensagem/Mensagem";
 import Carregando from "@/components/Carregando/Carregando";
 import FormCategoria from "@/components/FormCategoria/FormCategoria";
 import Botao from "@/components/Botao/Botao";
-import { getCategorias } from "@/lib/api/categorias";
+import { getCategorias, updateCategorias } from "@/lib/api/categorias";
 
 export default function Categorias() {
   const [categorias, setCategorias] = useState([]);
@@ -40,7 +40,7 @@ export default function Categorias() {
     }
 
     const jaExiste = categorias.find(
-      (c) => c.nome.toLowerCase() === limpo.toLowerCase(),
+      (c) => c.nome.toLowerCase() === limpo.toLowerCase()
     );
     if (jaExiste) {
       setErro("Essa categoria já existe.");
@@ -56,12 +56,22 @@ export default function Categorias() {
     setErro("");
   };
 
-  const editarCategoria = (id, novoNome) => {
-    setCategorias(
-      categorias.map((categoria) =>
-        categoria.id === id ? { ...categoria, nome: novoNome } : categoria,
-      ),
-    );
+  const editarCategoria = async (id, novoNome) => {
+    try {
+      setErro("");
+      const atualizada = await updateCategorias(id, { nome: novoNome });
+
+      setCategorias((prev) =>
+        prev.map((categoria) =>
+          categoria.id === id
+            ? atualizada ?? { ...categoria, nome: novoNome }
+            : categoria
+        )
+      );
+    } catch (e) {
+      setErro(e.message || "Não foi possível editar a categoria.");
+      throw e;
+    }
   };
 
   if (carregando) return <Carregando />;
