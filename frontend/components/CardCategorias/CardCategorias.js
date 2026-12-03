@@ -7,6 +7,7 @@ import Botao from "../Botao/Botao";
 
 export default function CardCategorias({ categoria, aoEditar }) {
   const [editando, setEditando] = useState(false);
+  const [salvando, setSalvando] = useState(false);
   const [texto, setTexto] = useState(categoria.nome);
 
   const edicao = () => {
@@ -14,18 +15,32 @@ export default function CardCategorias({ categoria, aoEditar }) {
     setEditando(true);
   };
 
-  const salvar = () => {
+  const salvar = async () => {
+    if (salvando) return;
+
     const limpo = texto.trim();
-    if (limpo !== "") {
-      aoEditar(categoria.id, limpo);
-    } else {
+    if (limpo === "" || limpo === categoria.nome) {
       setTexto(categoria.nome);
+      setEditando(false);
+      return;
     }
-    setEditando(false);
+    try {
+      setSalvando(true);
+      await aoEditar(categoria.id, limpo);
+      setEditando(false);
+    } catch {
+      setTexto(categoria.nome);
+      setEditando(false);
+    } finally {
+      setSalvando(false);
+    }
   };
 
   const teclaEdicao = (event) => {
-    if (event.key === "Enter") salvar();
+    if (event.key === "Enter") {
+      event.preventDefault();
+      salvar();
+    }
     if (event.key === "Escape") {
       setTexto(categoria.nome);
       setEditando(false);
@@ -41,6 +56,7 @@ export default function CardCategorias({ categoria, aoEditar }) {
           onChange={(e) => setTexto(e.target.value)}
           onBlur={salvar}
           onKeyDown={teclaEdicao}
+          disabled={salvando}
           autoFocus
           aria-label="Editar categoria"
         />
