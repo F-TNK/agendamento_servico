@@ -50,11 +50,15 @@ export default function NovoServico() {
       <main>
         {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
 
-        <FormServico categorias={categorias} aoSalvar={salvarServico} />
+        <FormServico
+          categorias={categorias}
+          aoSalvar={salvarServico}
+          hrefCancelar="/"
+        />
 
-        <Botao>
+        {/* <Botao>
           <Link href="/">Cancelar</Link>
-        </Botao>
+        </Botao> */}
       </main>
     </>
   );

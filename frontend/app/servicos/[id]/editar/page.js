@@ -88,14 +88,16 @@ export default function EditarServico() {
           servicoInicial={servico}
           categorias={categorias}
           aoSalvar={edit}
+          hrefCancelar={`/servicos/${id}`}
+          aoExcluir={del}
         />
 
-        <div>
+        {/* <div>
           <Botao onClick={del}>Excluir</Botao>
           <Botao>
             <Link href={`/servicos/${id}`}>Cancelar</Link>
           </Botao>
-        </div>
+        </div> */}
       </main>
     </>
   );

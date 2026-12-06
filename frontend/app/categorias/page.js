@@ -9,12 +9,15 @@ import Carregando from "@/components/Carregando/Carregando";
 import FormCategoria from "@/components/FormCategoria/FormCategoria";
 import Botao from "@/components/Botao/Botao";
 import { getCategorias, updateCategorias } from "@/lib/api/categorias";
+import { logged } from "@/lib/sessao";
 
 export default function Categorias() {
   const [categorias, setCategorias] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState("");
+
+  const [logado, setLogado] = useState(false);
 
   useEffect(() => {
     async function carregar() {
@@ -30,6 +33,10 @@ export default function Categorias() {
     carregar();
   }, []);
 
+  useEffect(() => {
+    setLogado(logged());
+  }, []);
+
   const addCategoria = (event) => {
     event.preventDefault();
     const limpo = nome.trim();
@@ -40,7 +47,7 @@ export default function Categorias() {
     }
 
     const jaExiste = categorias.find(
-      (c) => c.nome.toLowerCase() === limpo.toLowerCase()
+      (c) => c.nome.toLowerCase() === limpo.toLowerCase(),
     );
     if (jaExiste) {
       setErro("Essa categoria já existe.");
@@ -64,9 +71,9 @@ export default function Categorias() {
       setCategorias((prev) =>
         prev.map((categoria) =>
           categoria.id === id
-            ? atualizada ?? { ...categoria, nome: novoNome }
-            : categoria
-        )
+            ? (atualizada ?? { ...categoria, nome: novoNome })
+            : categoria,
+        ),
       );
     } catch (e) {
       setErro(e.message || "Não foi possível editar a categoria.");
@@ -82,7 +89,7 @@ export default function Categorias() {
       <main>
         <ListaCategorias categorias={categorias} aoEditar={editarCategoria} />
 
-        <FormCategoria aoSalvar={addCategoria} />
+        {logado && <FormCategoria aoSalvar={addCategoria} />}
         {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
       </main>
     </>

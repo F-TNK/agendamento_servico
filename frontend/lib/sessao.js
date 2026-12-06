@@ -41,3 +41,15 @@ export function useSessao() {
   if (texto === undefined) return { carregando: true, usuario: null };
   return { carregando: false, usuario: texto ? JSON.parse(texto) : null };
 }
+
+export function logged() {
+  const token = pegarToken();
+  if (!token) return false;
+
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return !payload.exp || payload.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}

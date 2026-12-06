@@ -1,15 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import styles from "@/components/FormServico/FormServico.module.css";
 import Mensagem from "@/components/Mensagem/Mensagem";
+import Botao from "@/components/Botao/Botao";
 
 export default function FormServico({
   servicoInicial = null,
   categorias = [],
   aoSalvar,
+  hrefCancelar = "/",
+  aoExcluir = null,
 }) {
-  // useState com if ternário para verificar se servico existe e definir valor ou vazio
+  // if ternario para conferir dados existentes ou voltar vazio
   const [nome, setNome] = useState(servicoInicial ? servicoInicial.nome : "");
   const [duracaoMin, setDuracaoMin] = useState(
     servicoInicial ? String(servicoInicial.duracaoMin) : "",
@@ -24,7 +28,6 @@ export default function FormServico({
 
   const enviar = (event) => {
     event.preventDefault();
-
     const duracaoNum = Number(duracaoMin);
     const precoNum = Number(preco);
 
@@ -61,41 +64,93 @@ export default function FormServico({
 
   return (
     <form className={styles.formulario} onSubmit={enviar} noValidate>
-      <label htmlFor="nome">Nome</label>
-      <input id="nome" value={nome} onChange={(e) => setNome(e.target.value)} />
-      <label htmlFor="duracao">Duração (em minutos)</label>
-      <input
-        id="duracao"
-        type="number"
-        step="15"
-        value={duracaoMin}
-        onChange={(e) => setDuracaoMin(e.target.value)}
-      />
-      <label htmlFor="preco">Preço (R$)</label>
-      <input
-        id="preco"
-        type="number"
-        step="0.01"
-        value={preco}
-        onChange={(e) => setPreco(e.target.value)}
-      />
-      <label htmlFor="categoria">Categoria</label>
-      <select
-        id="categoria"
-        value={categoriaId}
-        onChange={(e) => setCategoriaId(e.target.value)}
-      >
-        <option value="">Selecione...</option>
-        {categorias.map((categoria) => (
-          <option key={categoria.id} value={categoria.id}>
-            {categoria.nome}
-          </option>
-        ))}
-      </select>
-      <Mensagem tipo="erro">{erro}</Mensagem>
+      <h2 className={styles.titulo}>
+        {servicoInicial ? "Editar Serviço" : "Novo Serviço"}
+      </h2>
 
-      {/* Botão de submit com texto condicional baseado na existência de servicoInicial */}
-      <button type="submit">{servicoInicial ? "Salvar" : "Adicionar"}</button>
+      <div className={styles.campo}>
+        <label className={styles.label} htmlFor="nome">
+          Nome
+        </label>
+        <input
+          id="nome"
+          className={styles.input}
+          placeholder="Ex.: Corte Masculino, Hidratação..."
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+        />
+      </div>
+
+      <div className={styles.linhaDupla}>
+        <div className={styles.campo}>
+          <label className={styles.label} htmlFor="duracao">
+            Duração (em minutos)
+          </label>
+          <input
+            id="duracao"
+            className={styles.input}
+            type="number"
+            step="15"
+            placeholder="Ex.: 30"
+            value={duracaoMin}
+            onChange={(e) => setDuracaoMin(e.target.value)}
+          />
+        </div>
+
+        <div className={styles.campo}>
+          <label className={styles.label} htmlFor="preco">
+            Preço (R$)
+          </label>
+          <input
+            id="preco"
+            className={styles.input}
+            type="number"
+            step="0.01"
+            placeholder="Ex.: 45.00"
+            value={preco}
+            onChange={(e) => setPreco(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className={styles.campo}>
+        <label className={styles.label} htmlFor="categoria">
+          Categoria
+        </label>
+        <select
+          id="categoria"
+          className={styles.select}
+          value={categoriaId}
+          onChange={(e) => setCategoriaId(e.target.value)}
+        >
+          <option value="">Selecione...</option>
+          {categorias.map((categoria) => (
+            <option key={categoria.id} value={categoria.id}>
+              {categoria.nome}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
+
+      <div className={styles.rodape}>
+        {aoExcluir && (
+          <Botao type="button" variante="perigo" onClick={aoExcluir}>
+            Excluir
+          </Botao>
+        )}
+
+        <div className={styles.acoesDireita}>
+          <Botao type="button" variante="secundario">
+            <Link href={hrefCancelar}>Cancelar</Link>
+          </Botao>
+
+          <button type="submit" className={styles.btnSalvar}>
+            {servicoInicial ? "Salvar" : "Adicionar"}
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
