@@ -12,6 +12,7 @@ import { getCategorias } from "@/lib/api/categorias";
 import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import Carregando from "@/components/Carregando/Carregando";
+import { logged } from "@/lib/sessao";
 
 export default function Home() {
   const [servicos, setServicos] = useState([]);
@@ -19,6 +20,8 @@ export default function Home() {
   const [categoriaId, setCategoriaId] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+
+  const [logado, setLogado] = useState(false);
 
   useEffect(() => {
     async function dados() {
@@ -51,6 +54,10 @@ export default function Home() {
     }
   }, []);
 
+  useEffect(() => {
+    setLogado(logged());
+  }, []);
+
   const filtrados = categoriaId
     ? servicos.filter(
         (s) => String(s.categoriaId ?? s.categoria_id) === String(categoriaId),
@@ -69,11 +76,13 @@ export default function Home() {
             selecionada={categoriaId}
             selecionar={setCategoriaId}
           />
-          <Botao className={styles.secundario}>
-            <a className={styles.Botao} href="/servicos/novo">
-              Novo Serviço
-            </a>
-          </Botao>
+          {logado && (
+            <Botao className={styles.secundario}>
+              <a className={styles.Botao} href="/servicos/novo">
+                Novo Serviço
+              </a>
+            </Botao>
+          )}
         </div>
 
         {erro && <Mensagem tipo="erro">{erro}</Mensagem>}

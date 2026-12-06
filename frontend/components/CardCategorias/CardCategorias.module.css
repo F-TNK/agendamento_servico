@@ -18,8 +18,12 @@
 
 .botaoEditar {
   margin-top: 0.5rem;
-  background-color: var(--cor-principal);
-  color: var(--cor-texto);
+  background-color: color-mix(
+    in srgb,
+    var(--cor-principal-clara) 90%,
+    var(--cor-texto) 10%
+  );
+  color: var(--cor-superficie);
   border: none;
   border-radius: var(--raio);
   padding: 0.5rem 1rem;

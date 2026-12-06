@@ -1,15 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getCategorias } from "@/lib/api/categorias";
 import style from "@/components/CardCategorias/CardCategorias.module.css";
 import Link from "next/link";
 import Botao from "../Botao/Botao";
+import { logged } from "@/lib/sessao";
 
 export default function CardCategorias({ categoria, aoEditar }) {
   const [editando, setEditando] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [texto, setTexto] = useState(categoria.nome);
+
+  const [logado, setLogado] = useState(false);
+
+  useEffect(() => {
+    setLogado(logged());
+  }, []);
 
   const edicao = () => {
     setTexto(categoria.nome);
@@ -69,7 +76,7 @@ export default function CardCategorias({ categoria, aoEditar }) {
         </h3>
       )}
 
-      {!editando && (
+      {logado && !editando && (
         <Botao type="button" onClick={edicao} className={style.secundario}>
           Editar
         </Botao>

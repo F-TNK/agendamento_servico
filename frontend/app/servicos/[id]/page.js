@@ -11,6 +11,7 @@ import Carregando from "@/components/Carregando/Carregando";
 import { getServicosById } from "@/lib/api/servicos";
 import { getCategorias } from "@/lib/api/categorias";
 import { IMAGENS_SERVICO } from "@/lib/image";
+import { logged } from "@/lib/sessao";
 
 export default function DetalhesServico() {
   const { id } = useParams();
@@ -18,6 +19,12 @@ export default function DetalhesServico() {
   const [categorias, setCategorias] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+
+  const [logado, setLogado] = useState(false);
+
+  useEffect(() => {
+    setLogado(logged());
+  }, []);
 
   useEffect(() => {
     async function carregar() {
@@ -68,23 +75,42 @@ export default function DetalhesServico() {
           <Link href="/">Voltar</Link>
         </Botao>
       </div>
-      <main>
+      <main className={style.main}>
         {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
 
-        <div>
-          {imagem && (
+        {imagem && (
+          <div className={style.imgBox}>
             <img src={imagem} alt={servico.nome} className={style.servImg} />
-          )}
-          <h3 className={style.servName}>{servico.nome}</h3>
-          <p>Preço: R$ {preco.toFixed(2).replace(".", ",")}</p>
-          <p>Duração: {duracao} min</p>
-          <p>Categoria: {categoria ? categoria.nome : "Sem categoria"}</p>
-        </div>
+          </div>
+        )}
 
-        <div>
-          <Botao>
-            <Link href={`/servicos/${servico.id}/editar`}>Editar Serviço</Link>
-          </Botao>
+        <div className={style.infoGrid}>
+          <div className={style.infoTexto}>
+            <h3 className={style.servName}>{servico.nome}</h3>
+            <p>
+              <strong>Preço:</strong> R$ {preco.toFixed(2).replace(".", ",")}
+            </p>
+            <p>
+              <strong>Duração:</strong> {duracao} min
+            </p>
+            <p>
+              <strong>Categoria:</strong>{" "}
+              {categoria ? categoria.nome : "Sem categoria"}
+            </p>
+          </div>
+
+          {logado && (
+            <div className={style.acoes}>
+              <Botao>
+                <Link
+                  href={`/servicos/${servico.id}/editar`}
+                  className={style.linkBotao}
+                >
+                  Editar Serviço
+                </Link>
+              </Botao>
+            </div>
+          )}
         </div>
       </main>
     </>

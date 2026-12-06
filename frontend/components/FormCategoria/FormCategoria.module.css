@@ -59,11 +59,17 @@
 }
 
 .btnSalvar {
-  background: linear-gradient(
+  /* background: linear-gradient(
     135deg,
     var(--cor-principal),
     var(--cor-destaque) 55%,
     transparent
+  ); */
+  background: linear-gradient(
+    155deg,
+    var(--cor-destaque),
+    var(--cor-principal) 65%,
+    var(--cor-principal-escura)
   );
   color: #ffffff;
   border: none;
