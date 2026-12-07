@@ -85,7 +85,7 @@ export default function Categorias() {
 
   return (
     <>
-      <Cabecalho titulo="Categorias" subtitulo="" />
+      <Cabecalho titulo="ServiceHub" subtitulo="" />
       <main>
         <ListaCategorias categorias={categorias} aoEditar={editarCategoria} />
 

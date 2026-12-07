@@ -8,6 +8,7 @@
   gap: 1rem;
 }
 
+/*  > : alterações só a children diretas, não aninhadas  */
 .top > div {
   width: auto;
   margin: 0;

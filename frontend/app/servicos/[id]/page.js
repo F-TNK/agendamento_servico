@@ -44,6 +44,16 @@ export default function DetalhesServico() {
     if (id) carregar();
   }, [id]);
 
+  function formatar(minutos) {
+    if (minutos < 60) {
+      return `${minutos} min`;
+    }
+
+    const h = Math.floor(minutos / 60);
+    const m = minutos % 60;
+    return m > 0 ? `${h}h ${m}min` : `${h}h`;
+  }
+
   if (carregando) return <Carregando />;
 
   if (!servico) {
@@ -91,7 +101,7 @@ export default function DetalhesServico() {
               <strong>Preço:</strong> R$ {preco.toFixed(2).replace(".", ",")}
             </p>
             <p>
-              <strong>Duração:</strong> {duracao} min
+              <strong>Duração:</strong> {formatar(duracao)}
             </p>
             <p>
               <strong>Categoria:</strong>{" "}

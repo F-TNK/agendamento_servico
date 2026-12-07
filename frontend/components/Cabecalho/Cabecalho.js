@@ -12,13 +12,17 @@ export default function Cabecalho({ titulo, subtitulo }) {
 
   const autenticado = !carregando && Boolean(usuario) && logged();
 
-  function handleLogout() {
+  function logout() {
     sair();
     router.push("/login");
   }
 
   return (
     <header className={styles.cabecalho}>
+      <span className={styles.marca}>
+        <img src="/image/sh.jpeg" alt="Logo SH" className={styles.logo} />
+      </span>
+
       <h1 className={styles.titulo}>{titulo}</h1>
       {subtitulo && <p>{subtitulo}</p>}
 
@@ -32,7 +36,7 @@ export default function Cabecalho({ titulo, subtitulo }) {
 
         <div className={styles.acaoAuth}>
           {autenticado ? (
-            <Botao type="button" onClick={handleLogout}>
+            <Botao type="button" onClick={logout}>
               Sair
             </Botao>
           ) : (

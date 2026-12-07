@@ -68,7 +68,7 @@ export default function Home() {
 
   return (
     <>
-      <Cabecalho titulo="Serviços" subtitulo="" />
+      <Cabecalho titulo="ServiceHub" subtitulo="" />
       <main>
         <div className={styles.top}>
           <Filtro
