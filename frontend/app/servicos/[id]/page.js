@@ -68,7 +68,9 @@ export default function DetalhesServico() {
     );
   }
 
-  const imagem = IMAGENS_SERVICO[servico.nome];
+  const imagem = IMAGENS_SERVICO[servico.nome]
+    ? IMAGENS_SERVICO[servico.nome]
+    : "/image/sh.jpeg";
   const preco = Number(servico.preco);
   const duracao = Number(servico.duracaoMin);
   const categoriaId = servico.categoriaId;

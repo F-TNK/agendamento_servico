@@ -5,7 +5,7 @@ import CardServico from "@/components/CardServico/CardServico";
 
 export default function ListaServicos({ servicos, categorias }) {
   if (servicos.length === 0) {
-    return <p>Nenhum serviço encontrado nessa categoria.</p>;
+    return <p className={style.vazio}>Nenhum serviço encontrado nessa categoria.</p>;
   }
 
   return (

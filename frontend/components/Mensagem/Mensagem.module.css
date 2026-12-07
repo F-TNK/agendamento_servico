@@ -1,0 +1,14 @@
+.alert {
+  background: var(--cor-perigo);
+  color: var(--cor--superficie);
+}
+
+.erro {
+  background: transparent;
+  color: var(--cor-error);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}

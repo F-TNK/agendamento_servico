@@ -15,7 +15,9 @@ function formatar(minutos) {
 }
 
 export default function CardServico({ servico, categoria }) {
-  const imagem = IMAGENS_SERVICO[servico.nome];
+  const imagem = IMAGENS_SERVICO[servico.nome]
+    ? IMAGENS_SERVICO[servico.nome]
+    : "/image/sh.jpeg";
   const preco = Number(servico.preco);
   const duracao = Number(servico.duracaoMin);
 

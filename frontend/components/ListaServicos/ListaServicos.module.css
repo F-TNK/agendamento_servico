@@ -9,6 +9,14 @@
   list-style: none;
 }
 
+.vazio {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 2.5rem;
+  padding: 0;
+  text-align: center;
+}
+
 @media (min-width: 700px) {
   .servList {
     grid-template-columns: repeat(2, 1fr);

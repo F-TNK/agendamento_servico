@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   background: var(--cor-fundo);
-  border: 1px solid color-mix(in srgb, var(--cor-principal) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cor-principal) 49%, transparent);
   border-radius: 15px;
   padding: 0.65rem 1.2rem;
   box-shadow:
