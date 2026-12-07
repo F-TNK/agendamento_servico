@@ -17,26 +17,38 @@
   --espaco: 1rem;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
 body {
+  max-width: 100%;
+  overflow-x: hidden;
   margin: 0;
+  padding: 0;
+}
+
+body {
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   background: var(--cor-fundo);
-  /* background: radial-gradient(
-    var(--cor-principal-escura) 5%,
-    var(--cor-fundo) 90%
-  ); */
   color: var(--cor-texto);
   line-height: 1.5;
 }
 
-/* ul,
-li {
-  list-style-type: none;
-} */
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--espaco);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 button,
 input,
@@ -83,4 +95,10 @@ button:disabled {
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--espaco);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --espaco: 0.75rem;
+  }
 }

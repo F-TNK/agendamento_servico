@@ -4,24 +4,35 @@
   flex-direction: column;
   background: var(--cor-fundo);
   text-align: center;
-  border: 1px solid color-mix(in srgb, var(--cor-principal) 32%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--cor-principal-clara) 25%, transparent);
   border-radius: 15px;
-  padding: 0.65rem 1.2rem;
+  padding: 0.85rem 1.2rem;
   box-shadow:
-    0 8px 24px -6px color-mix(in srgb, var(--cor-principal) 34%, transparent),
-    0 3px 10px -2px color-mix(in srgb, var(--cor-principal) 20%, transparent);
+    0 14px 32px -6px rgba(0, 0, 0, 0.65),
+    0 8px 24px -4px
+      color-mix(in srgb, var(--cor-principal-clara) 45%, transparent),
+    0 0 16px -4px color-mix(in srgb, var(--cor-principal) 55%, transparent);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
 
+.categoriaCard:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--cor-destaque) 20%, transparent);
+  box-shadow:
+    0 18px 38px -6px rgba(0, 0, 0, 0.75),
+    0 10px 28px -4px color-mix(in srgb, var(--cor-destaque) 38%, transparent);
+}
+
 .botaoEditar {
   margin-top: 0.5rem;
   background-color: color-mix(
     in srgb,
-    var(--cor-principal-clara) 90%,
-    var(--cor-texto) 10%
+    var(--cor-principal-clara) 70%,
+    var(--cor-texto) 30%
   );
   color: var(--cor-superficie);
   border: none;

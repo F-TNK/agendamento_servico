@@ -3,12 +3,12 @@
   display: flex;
   flex-direction: column;
   background: var(--cor-fundo);
-  border: 1px solid color-mix(in srgb, var(--cor-principal) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cor-principal) 45%, transparent);
   border-radius: 15px;
   padding: 0.65rem 1.2rem;
   box-shadow:
-    0 8px 24px -6px color-mix(in srgb, var(--cor-principal) 34%, transparent),
-    0 3px 10px -2px color-mix(in srgb, var(--cor-principal) 20%, transparent);
+    0 8px 24px -6px color-mix(in srgb, var(--cor-principal) 45%, transparent),
+    0 3px 10px -2px color-mix(in srgb, var(--cor-principal) 25%, transparent);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
@@ -19,8 +19,8 @@
   transform: translateY(-5px) scale(1.015);
   border-color: color-mix(in srgb, var(--cor-principal) 80%, transparent);
   box-shadow:
-    0 16px 36px -6px color-mix(in srgb, var(--cor-principal) 50%, transparent),
-    0 6px 16px -3px color-mix(in srgb, var(--cor-principal) 28%, transparent);
+    0 16px 36px -6px color-mix(in srgb, var(--cor-principal) 60%, transparent),
+    0 6px 16px -3px color-mix(in srgb, var(--cor-principal) 35%, transparent);
 }
 
 .servCard:active {
