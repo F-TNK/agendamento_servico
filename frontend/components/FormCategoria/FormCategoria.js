@@ -5,14 +5,20 @@ import styles from "./FormCategoria.module.css";
 
 export default function FormCategoria({ aoSalvar }) {
   const [nome, setNome] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const limpo = nome.trim();
     if (!limpo) return;
 
-    aoSalvar({ nome: limpo });
-    setNome("");
+    try {
+      setCarregando(true);
+      await aoSalvar({ nome: limpo });
+      setNome("");
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -33,8 +39,13 @@ export default function FormCategoria({ aoSalvar }) {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
           />
-          <button type="submit" className={styles.btnSalvar}>
-            Adicionar
+
+          <button
+            type="submit"
+            className={styles.btnSalvar}
+            disabled={carregando}
+          >
+            {carregando ? "Aguarde..." : "Adicionar"}
           </button>
         </div>
       </div>

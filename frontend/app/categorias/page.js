@@ -8,7 +8,11 @@ import Mensagem from "@/components/Mensagem/Mensagem";
 import Carregando from "@/components/Carregando/Carregando";
 import FormCategoria from "@/components/FormCategoria/FormCategoria";
 import Botao from "@/components/Botao/Botao";
-import { getCategorias, updateCategorias } from "@/lib/api/categorias";
+import {
+  getCategorias,
+  createCategorias,
+  updateCategorias,
+} from "@/lib/api/categorias";
 import { logged } from "@/lib/sessao";
 
 export default function Categorias() {
@@ -37,9 +41,8 @@ export default function Categorias() {
     setLogado(logged());
   }, []);
 
-  const addCategoria = (event) => {
-    event.preventDefault();
-    const limpo = nome.trim();
+  const addCategoria = async (dados) => {
+    const limpo = dados.nome.trim();
 
     if (limpo === "") {
       setErro("Digite o nome da categoria.");
@@ -54,13 +57,13 @@ export default function Categorias() {
       return;
     }
 
-    const nova = {
-      nome: limpo,
-    };
-
-    setCategorias([...categorias, nova]);
-    setNome("");
-    setErro("");
+    try {
+      setErro("");
+      const criada = await createCategorias({ nome: limpo });
+      setCategorias([...categorias, criada]);
+    } catch (e) {
+      setErro(e.message || "Não foi possível cadastrar a categoria.");
+    }
   };
 
   const editarCategoria = async (id, novoNome) => {
@@ -89,8 +92,8 @@ export default function Categorias() {
       <main>
         <ListaCategorias categorias={categorias} aoEditar={editarCategoria} />
 
-        {logado && <FormCategoria aoSalvar={addCategoria} />}
         {erro && <Mensagem tipo="erro">{erro}</Mensagem>}
+        {logado && <FormCategoria aoSalvar={addCategoria} />}
       </main>
     </>
   );

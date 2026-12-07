@@ -26,7 +26,9 @@ export default function FormServico({
   );
   const [erro, setErro] = useState("");
 
-  const enviar = (event) => {
+  const [carregando, setCarregando] = useState(false);
+
+  const enviar = async (event) => {
     event.preventDefault();
     const duracaoNum = Number(duracaoMin);
     const precoNum = Number(preco);
@@ -54,12 +56,27 @@ export default function FormServico({
     }
 
     setErro("");
-    aoSalvar({
-      nome: nome.trim(),
-      duracaoMin: duracaoNum,
-      preco: precoNum,
-      categoriaId: Number(categoriaId),
-    });
+    try {
+      setCarregando(true);
+      await aoSalvar({
+        nome: nome.trim(),
+        duracaoMin: duracaoNum,
+        preco: precoNum,
+        categoriaId: Number(categoriaId),
+      });
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const excluir = async () => {
+    if (!aoExcluir) return;
+    try {
+      setCarregando(true);
+      await aoExcluir();
+    } finally {
+      setCarregando(false);
+    }
   };
 
   return (
@@ -136,18 +153,31 @@ export default function FormServico({
 
       <div className={styles.rodape}>
         {aoExcluir && (
-          <Botao type="button" variante="perigo" onClick={aoExcluir}>
-            Excluir
+          <Botao
+            type="button"
+            variante="perigo"
+            onClick={excluir}
+            disabled={carregando}
+          >
+            {carregando ? "Aguarde..." : "Excluir"}
           </Botao>
         )}
 
         <div className={styles.acoesDireita}>
-          <Botao type="button" variante="secundario">
+          <Botao type="button" variante="secundario" disabled={carregando}>
             <Link href={hrefCancelar}>Cancelar</Link>
           </Botao>
 
-          <button type="submit" className={styles.btnSalvar}>
-            {servicoInicial ? "Salvar" : "Adicionar"}
+          <button
+            type="submit"
+            className={styles.btnSalvar}
+            disabled={carregando}
+          >
+            {carregando
+              ? "Aguarde..."
+              : servicoInicial
+                ? "Salvar"
+                : "Adicionar"}
           </button>
         </div>
       </div>
